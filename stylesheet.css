@@ -20,6 +20,11 @@ h2{font-size:21px;font-weight:600;margin:0 0 14px;letter-spacing:-0.005em}
 .news dl{display:grid;grid-template-columns:max-content 1fr;column-gap:22px;row-gap:6px;margin:0;font-size:16.5px}
 .news dt{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .news dd{margin:0}
+/* the news scrolls in a fixed height; the last lines fade while more lies below */
+.news dl{position:relative;max-height:148px;overflow-y:auto;scrollbar-width:none}
+.news dl::-webkit-scrollbar{display:none}
+.news dl.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+.news dl:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 h2.sec{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule)}
 .note{color:var(--mute);margin:-6px 0 10px;font-size:16px}
 .entry{display:grid;grid-template-columns:30% 1fr;gap:32px;align-items:center;margin:26px 0 38px;scroll-margin-top:28px}
@@ -41,6 +46,6 @@ h2.sec{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule)}
   .entry{grid-template-columns:1fr}
   .fig{width:70%}
   .wrap{padding:40px 20px 80px}
-  .news dl{grid-template-columns:1fr}
+  .news dl{grid-template-columns:1fr;max-height:230px}
   .news dt{margin-top:6px}
 }

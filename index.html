@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261011">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261222">
   </head>
   <body>
     <div class="wrap">
@@ -40,7 +40,7 @@
 
       <section class="news">
         <h2>News</h2>
-        <dl>
+        <dl tabindex="0" aria-label="News, newest first">
           <dt>Dec 2026</dt><dd><a href="#world-modeling-in-transformers">World Modeling in Transformers</a> accepted at ICLR 2027.</dd>
           <dt>Oct 2026</dt><dd>We launched <a href="https://philinterp.com">PhilInterp</a>, the Philosophy with Mechanistic Interpretability Network.</dd>
           <dt>Oct 2026</dt><dd><a href="#a-polyphonic-conception-of-ai-understand">A Polyphonic Conception of AI Understanding</a>, with Matthieu Queloz, is on arXiv.</dd>
@@ -426,6 +426,7 @@
 
     <script>
     function cycleImage(c){var im=c.querySelectorAll('img'),i=0;for(;i<im.length;i++)if(im[i].classList.contains('on'))break;im[i%im.length].classList.remove('on');im[(i+1)%im.length].classList.add('on');}
+    (function(){var n=document.querySelector('.news dl');function f(){n.classList.toggle('more',n.scrollHeight-n.scrollTop-n.clientHeight>4);}n.addEventListener('scroll',f);window.addEventListener('resize',f);window.addEventListener('load',f);f();})();
     // resting on a carousel leafs through its figures; a click turns the page at once
     document.querySelectorAll('.fig').forEach(function(c){var im=c.querySelectorAll('img');im.forEach(function(x,k){x.style.display='';if(k===0)x.classList.add('on');});if(im.length<2)return;var tm=null,touch=window.matchMedia('(hover:none)').matches;
       c.addEventListener('mouseenter',function(){if(touch)return;tm=setInterval(function(){cycleImage(c);},1600);});
